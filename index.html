@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Bookshelf 📚</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container animate__animated animate__fadeIn">
+        <h1 data-testid="appTitle">Bookshelf App 📚</h1>
+
+        <form id="bookForm" class="glass-panel animate__animated animate__fadeInUp" data-testid="bookForm">
+            <input type="text" id="title" placeholder="Judul Buku" required data-testid="bookFormTitleInput">
+            <input type="text" id="author" placeholder="Nama Penulis" required data-testid="bookFormAuthorInput">
+            <input type="number" id="year" placeholder="Tahun Terbit" required data-testid="bookFormYearInput">
+            <label class="checkbox-group">
+                <input type="checkbox" id="isComplete" data-testid="bookFormIsCompleteCheckbox">
+                <span>Saya sudah selesai membaca ini</span>
+            </label>
+            <button type="submit" data-testid="bookFormSubmitButton">Simpan Buku</button>
+        </form>
+
+        <form id="searchForm" data-testid="searchBookForm">
+            <input type="text" id="searchInput" placeholder="Cari buku kamu..." data-testid="searchBookFormTitleInput">
+            <button type="submit" data-testid="searchBookFormSubmitButton">🔍</button>
+        </form>
+
+        <div class="bookshelves-container">
+            <div class="bookshelf glass-panel" data-testid="incompleteBookshelf">
+                <h2>📖 Belum Selesai</h2>
+                <div id="incompleteBookList" data-testid="incompleteBookList"></div>
+            </div>
+
+            <div class="bookshelf glass-panel" data-testid="completeBookshelf">
+                <h2>✅ Selesai Baca</h2>
+                <div id="completeBookList" data-testid="completeBookList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
